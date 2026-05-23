@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BuckshotRoullet.PlayerItemsView">
+
+    <ContentView.Resources>
+        <Style x:Key="ItemButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#2A2A2A"/>
+            <Setter Property="TextColor" Value="#E0E0E0"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderColor" Value="#555555"/>
+            <Setter Property="BorderWidth" Value="2"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="HeightRequest" Value="50"/>
+        </Style>
+    </ContentView.Resources>
+
+    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+        <Button x:Name="BtnGlass" Text="GLASS: 0" Clicked="OnGlassClicked" Grid.Column="0" Style="{StaticResource ItemButton}"/>
+        <Button x:Name="BtnSaw" Text="SAW: 0" Clicked="OnSawClicked" Grid.Column="1" Style="{StaticResource ItemButton}"/>
+        <Button x:Name="BtnCuffs" Text="CUFFS: 0" Clicked="OnHandcuffsClicked" Grid.Column="2" Style="{StaticResource ItemButton}"/>
+        <Button x:Name="BtnCigs" Text="CIGS: 0" Clicked="OnCigsClicked" Grid.Column="3" Style="{StaticResource ItemButton}"/>
+    </Grid>
+</ContentView>

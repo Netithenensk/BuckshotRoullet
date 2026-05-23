@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BuckshotRoullet.TutorialPage"
+             Title="Tutorial"
+             BackgroundColor="#050816">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Label Text="About the Game" FontSize="32" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+
+            <Label Text="Buckshot Roulette is a two player turn based risk game. Each player starts with 4 hearts. Players take turns using the next chamber. Some chambers are safe and some deal damage. Your goal is to survive longer than your opponent by making smart choices." 
+                   FontSize="15" TextColor="White" />
+
+            <Label Text="How to Win" FontAttributes="Bold" FontSize="18" TextColor="White" />
+
+            <Label Text="If your hearts reach zero you lose. To win, you must outplay your opponent, use your items correctly, and avoid taking unnecessary damage." 
+                   FontSize="15" TextColor="White" />
+
+            <Label Text="This game contains various items that each does its own thing." 
+                   FontSize="16" FontAttributes="Bold" TextColor="LightGray" />
+
+            <Label Text="Select an item to learn what it does:" FontSize="15" TextColor="White" />
+
+            <Button Text="Saw" Clicked="OnKnifeClicked" BackgroundColor="#333" TextColor="White" />
+            <Button Text="Cigarette" Clicked="OnAppleClicked" BackgroundColor="#333" TextColor="White" />
+            <Button Text="Handcuffs " Clicked="OnHandcuffsClicked" BackgroundColor="#333" TextColor="White" />
+            <Button Text="Magnifying Glass" Clicked="OnMagnifyingGlassClicked" BackgroundColor="#333" TextColor="White" />
+
+            <Frame x:Name="ItemDescriptionFrame" Padding="16" CornerRadius="14" BackgroundColor="#111827" IsVisible="False">
+                <Label x:Name="ItemDescriptionLabel" TextColor="White" FontSize="15" />
+            </Frame>
+
+            <Button Text="Back" BackgroundColor="DarkRed" TextColor="White" Clicked="OnBackClicked" Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

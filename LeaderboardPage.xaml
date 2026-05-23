@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BuckshotRoullet.LeaderboardPage"
+             BackgroundColor="Black">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+
+        <Label Text="GLOBAL LEADERBOARD" 
+               TextColor="White" FontSize="28" FontAttributes="Bold" 
+               HorizontalOptions="Center" Margin="0,20"/>
+
+        <ActivityIndicator x:Name="LoadingIndicator" Grid.Row="1" 
+                           Color="Red" VerticalOptions="Center"/>
+
+        <CollectionView x:Name="LeaderboardList" Grid.Row="1" Margin="0,10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BackgroundColor="#111" BorderColor="#333" Margin="0,5" Padding="15">
+                        <Grid ColumnDefinitions="50, *, Auto">
+                            <Label Text="🏆" Grid.Column="0" VerticalOptions="Center"/>
+                            <Label Text="{Binding Name}" Grid.Column="1" 
+                                   TextColor="White" FontSize="18" FontAttributes="Bold" 
+                                   VerticalOptions="Center"/>
+                            <Label Grid.Column="2" Text="{Binding HighScore, StringFormat='${0:N0}'}" 
+                                   TextColor="Gold" FontSize="20" FontAttributes="Bold" 
+                                   VerticalOptions="Center"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="BACK TO MENU" Grid.Row="2" 
+                Clicked="OnBackClicked" BackgroundColor="DarkRed" 
+                TextColor="White" Margin="0,10"/>
+    </Grid>
+
+</ContentPage>
